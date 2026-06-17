@@ -1,0 +1,6 @@
+# Ignore the local ERPNext docker setup directory
+erpnext/
+
+# Common OS files
+.DS_Store
+Thumbs.db
