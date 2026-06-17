@@ -120,15 +120,16 @@ Because the integration handles communication asynchronously via background jobs
    ```bash
    php artisan queue:work
    ```
-2. **Start the webhook expose tunnel** (e.g. using ngrok) so Xendit can send events to your local server:
+2. **Start the webhook expose tunnel** using ngrok to expose your local Laravel server to the internet:
    ```bash
    ngrok http 8000
    ```
-3. **Configure Xendit Sandbox Webhook**:
+   *Note:* After running this command, locate the `Forwarding` URL in the ngrok terminal output. It should look like `https://abcd-1234-5678.ngrok-free.dev`. Keep this terminal window open.
+3. **Configure the Webhook in your Xendit Dashboard:**
    * Go to your Xendit Sandbox Dashboard -> **Settings > Webhooks**.
-   * Under the **Invoices (Invoice Paid)** callback section, set the webhook URL to:
+   * Under the **Invoices (Invoice Paid)** callback section, set the webhook URL by pasting your ngrok Forwarding URL and appending `/webhooks/xendit` at the end:
      `https://your-ngrok-domain.ngrok-free.dev/webhooks/xendit`
-   * Under the **x-callback-token** section, set the callback token to match the value of `XENDIT_CALLBACK_TOKEN` (default: `xnd_callback_token_123`).
+   * Under the **x-callback-token** section, set the token to match the value of `XENDIT_CALLBACK_TOKEN` defined in your local `.env` file (the default is `xnd_callback_token_123`).
 
 ---
 
